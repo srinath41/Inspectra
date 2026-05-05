@@ -1,0 +1,26 @@
+# ----------- Python -----------
+AI-Service/venv/
+AI-Service/__pycache__/
+*.pyc
+.env
+
+# ----------- .NET -----------
+ApiCodeReviewer/bin/
+ApiCodeReviewer/obj/
+
+# ----------- Node -----------
+frontend/node_modules/
+
+# ----------- Logs -----------
+*.log
+
+# ----------- OS -----------
+.DS_Store
+Thumbs.db
+
+# ----------- IDE -----------
+.vscode/
+.idea/
+
+# ----------- Secrets -----------
+appsettings.Development.json
