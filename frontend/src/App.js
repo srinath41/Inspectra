@@ -1,105 +1,74 @@
-import { useState } from "react";
-import EditorPanel from "./Components/EditorPanel";
-import Toolbar from "./Components/Toolbar";
-import Tabs from "./Components/Tabs";
-import ExecutionPanel from "./Components/ExecutionPanel";
-import AnalysisPanel from "./Components/AnalysisPanel";
-import ScoreBar from "./Components/ScoreBar";
-import { analyzeCodeApi, executeCodeApi } from "./Services/ApiService";
-import Sidebar from "./Components/Sidebar";
-import { saveRun } from "./Services/CodeCrudService";
+import React, { useEffect } from 'react';
+import { BrowserRouter } from 'react-router-dom';
+import { Toaster } from 'react-hot-toast';
+import { AuthProvider } from './contexts/AuthContext';
+import { useUIStore } from './store/uiStore';
+import { useAuthStore } from './store/authStore';
+import { applyThemePreset, getSavedPresetId } from './utils/themes';
+import AppRoutes from './routes/index';
+import './index.css';
 
-function App() {
-  const [code, setCode] = useState("");
-  const [analysis, setAnalysis] = useState(null);
-  const [execution, setExecution] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const [activeTab, setActiveTab] = useState("execution");
+function ThemeSync() {
+  const theme = useUIStore((s) => s.theme);
+  const themeMode = useUIStore((s) => s.themeMode);
+  const setTheme = useUIStore((s) => s.setTheme);
+  const syncSystemTheme = useUIStore((s) => s.syncSystemTheme);
+  const userTheme = useAuthStore((s) => s.user?.preferences?.theme);
 
-  const runCode = async () => {
-  setLoading(true);
-  setActiveTab("execution");
+  useEffect(() => {
+    let saved = null;
+    try { saved = localStorage.getItem('inspectra-theme'); } catch { /* ignore */ }
+    if (!saved && (userTheme === 'light' || userTheme === 'dark' || userTheme === 'system')) {
+      setTheme(userTheme);
+    } else {
+      document.documentElement.setAttribute('data-theme', theme);
+    }
+  }, [userTheme, setTheme]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const execData = await executeCodeApi(code);
-  setExecution(execData);
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    applyThemePreset(getSavedPresetId(), theme);
+  }, [theme]);
 
-  // 🔥 SAVE (temporary analysis = empty)
-  await saveRun({
-    code,
-    language: "javascript",
-    analysis: analysis || {},
-    output: execData.output,
-    error: execData.error,
-  });
+  useEffect(() => {
+    if (themeMode !== 'system' || !window.matchMedia) return;
+    const mq = window.matchMedia('(prefers-color-scheme: light)');
+    const handler = () => syncSystemTheme();
+    mq.addEventListener?.('change', handler);
+    return () => mq.removeEventListener?.('change', handler);
+  }, [themeMode, syncSystemTheme]);
 
-  setLoading(false);
-};
-
-  const handleSelectRun = (run) => {
-  setCode(run.code);
-  setExecution({
-    output: run.output,
-    error: run.error,
-  });
-  setAnalysis(run.analysis);
-};
-
-  const analyzeCode = async () => {
-  setLoading(true);
-  setActiveTab("analysis");
-
-  const analysisData = await analyzeCodeApi(code);
-  setAnalysis(analysisData);
-
-  // 🔥 SAVE (execution may be null)
-  await saveRun({
-    code,
-    language: "javascript",
-    analysis: analysisData,
-    output: execution?.output || "",
-    error: execution?.error || "",
-  });
-
-  setLoading(false);
-};
-
-  return (
-    <div className="h-screen flex bg-slate-900 text-gray-200">
-
-  {/* Sidebar */}
-  <Sidebar onSelectRun={handleSelectRun} />
-
-  {/* Editor */}
-  <EditorPanel code={code} setCode={setCode} />
-
-  {/* Right Panel */}
-  <div className="w-[30%] flex flex-col">
-
-    <div className="flex justify-between p-2 bg-slate-950 border-b border-slate-800">
-      <Toolbar
-        runCode={runCode}
-        analyzeCode={analyzeCode}
-        loading={loading}
-        activeTab={activeTab}
-      />
-
-      {analysis && <ScoreBar score={analysis.score} />}
-    </div>
-
-    <Tabs activeTab={activeTab} setActiveTab={setActiveTab} />
-
-    <div className="p-4 flex-1 overflow-auto">
-      {activeTab === "execution" && execution && (
-        <ExecutionPanel execution={execution} />
-      )}
-
-      {activeTab === "analysis" && analysis && (
-        <AnalysisPanel analysis={analysis} />
-      )}
-    </div>
-  </div>
-</div>
-  );
+  return null;
 }
 
-export default App;
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AuthProvider>
+        <ThemeSync />
+        <AppRoutes />
+        <Toaster
+          position="bottom-right"
+          toastOptions={{
+            duration: 3200,
+            style: {
+              background: 'var(--bg-elevated)',
+              color: 'var(--text-primary)',
+              border: '1px solid var(--border-default)',
+              borderRadius: '6px',
+              fontSize: '12.5px',
+              fontFamily: 'Inter, sans-serif',
+              boxShadow: 'var(--shadow-md)',
+            },
+            success: {
+              iconTheme: { primary: 'var(--success)', secondary: 'var(--bg-elevated)' },
+            },
+            error: {
+              iconTheme: { primary: 'var(--error)', secondary: 'var(--bg-elevated)' },
+            },
+          }}
+        />
+      </AuthProvider>
+    </BrowserRouter>
+  );
+}

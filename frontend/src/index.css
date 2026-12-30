@@ -1,3 +1,577 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* ==========================================================================
+   INSPECTRA DESIGN SYSTEM — ARCTIC (SLATE & MINT)
+   Precision engineering workspace. Dark (default) & Light via [data-theme].
+   ========================================================================== */
+
+:root,
+[data-theme="dark"] {
+  /* Surfaces */
+  --bg-primary:    #11191D;
+  --bg-sidebar:    #172228;
+  --bg-secondary:  #1D2A30;
+  --bg-tertiary:   #19252B;
+  --bg-elevated:   #26363C;
+  --bg-hover:      #24333A;
+  --bg-active:     #2A3C44;
+  --editor-bg:     #0E1519;
+  --terminal-bg:   #0D1317;
+
+  /* Borders & Hairlines */
+  --border-subtle:  #25343B;
+  --border-default: #34454C;
+  --border-strong:  #465C65;
+
+  /* Typography */
+  --text-primary:   #E8F0ED;
+  --text-secondary: #A2B2B2;
+  --text-muted:     #778C8C;
+  --text-disabled:  #516366;
+
+  /* Primary Accent — Arctic Mint (restrained signature) */
+  --accent:         #8CC9B5;
+  --accent-strong:  #65AC98;
+  --accent-hover:   #9DD5C3;
+  --accent-light:   #A7D9C8;
+  --accent-ink:     #0F1A18;
+  --accent-dim:     rgba(140, 201, 181, 0.12);
+  --accent-glow:    rgba(140, 201, 181, 0.22);
+  --accent-border:  rgba(140, 201, 181, 0.34);
+
+  /* Secondary Accent — Cool Ice Amber / Slate Contrast */
+  --accent-warm:        #CFA070;
+  --accent-warm-dim:    rgba(207, 160, 112, 0.13);
+  --accent-warm-border: rgba(207, 160, 112, 0.30);
+
+  /* Semantic Colors (balanced with Arctic slate) */
+  --success:        #79C29B;
+  --success-dim:    rgba(121, 194, 155, 0.13);
+  --warning:        #D1AC6A;
+  --warning-dim:    rgba(209, 172, 106, 0.13);
+  --error:          #D07474;
+  --error-dim:      rgba(208, 116, 116, 0.14);
+  --critical:       #C95D5D;
+  --critical-dim:   rgba(201, 93, 93, 0.16);
+
+  /* Severity */
+  --severity-critical: #D87272;
+  --severity-high:     #CFA070;
+  --severity-medium:   #D1AC6A;
+  --severity-low:      #79C29B;
+
+  /* Shadows */
+  --shadow-sm:  0 1px 2px rgba(6, 11, 13, 0.28);
+  --shadow-md:  0 6px 18px rgba(6, 11, 13, 0.36);
+  --shadow-lg:  0 16px 36px rgba(6, 11, 13, 0.48);
+}
+
+[data-theme="light"] {
+  /* Surfaces */
+  --bg-primary:    #F2F6F4;
+  --bg-sidebar:    #E8EFEC;
+  --bg-secondary:  #FFFFFF;
+  --bg-tertiary:   #F8FAF9;
+  --bg-elevated:   #FFFFFF;
+  --bg-hover:      #E5ECE9;
+  --bg-active:     #DCE7E3;
+  --editor-bg:     #FFFFFF;
+  --terminal-bg:   #F4F7F6;
+
+  /* Borders & Hairlines */
+  --border-subtle:  #E2EAE7;
+  --border-default: #D9E4E0;
+  --border-strong:  #BCCBC6;
+
+  /* Typography */
+  --text-primary:   #202D30;
+  --text-secondary: #536664;
+  --text-muted:     #687A78;
+  --text-disabled:  #97A6A4;
+
+  /* Primary Accent — Deep Arctic Mint */
+  --accent:         #397F6C;
+  --accent-strong:  #286C5B;
+  --accent-hover:   #2E705E;
+  --accent-light:   #286C5B;
+  --accent-ink:     #FFFFFF;
+  --accent-dim:     rgba(57, 127, 108, 0.10);
+  --accent-glow:    rgba(57, 127, 108, 0.18);
+  --accent-border:  rgba(57, 127, 108, 0.28);
+
+  /* Secondary Accent */
+  --accent-warm:        #9B6B3B;
+  --accent-warm-dim:    rgba(155, 107, 59, 0.10);
+  --accent-warm-border: rgba(155, 107, 59, 0.28);
+
+  /* Semantic Colors */
+  --success:        #287355;
+  --success-dim:    rgba(40, 115, 85, 0.10);
+  --warning:        #8F6623;
+  --warning-dim:    rgba(143, 102, 35, 0.10);
+  --error:          #A63D3D;
+  --error-dim:      rgba(166, 61, 61, 0.10);
+  --critical:       #912E2E;
+  --critical-dim:   rgba(145, 46, 46, 0.12);
+
+  /* Severity */
+  --severity-critical: #912E2E;
+  --severity-high:     #9B6B3B;
+  --severity-medium:   #8F6623;
+  --severity-low:      #287355;
+
+  /* Shadows */
+  --shadow-sm:  0 1px 2px rgba(20, 36, 38, 0.05);
+  --shadow-md:  0 6px 18px rgba(20, 36, 38, 0.08);
+  --shadow-lg:  0 16px 36px rgba(20, 36, 38, 0.12);
+}
+
+/* Shared Design Tokens */
+:root {
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+  --transition-fast: 110ms ease;
+  --transition-base: 170ms ease;
+}
+
+/* ==========================================================================
+   BASE RESET & TYPOGRAPHY
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.5;
+  overflow: hidden;
+  transition: background-color var(--transition-base), color var(--transition-base);
+}
+
+h1, h2, h3, h4 {
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+code, pre, .mono {
+  font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+}
+
+/* Focus accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Prevent flex/grid children from forcing viewport overflow */
+.min-w-0 { min-width: 0; }
+
+/* ==========================================================================
+   SCROLLBAR
+   ========================================================================== */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-default);
+  border-radius: 99px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ==========================================================================
+   REUSABLE COMPONENT PRIMITIVES
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: inherit;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+  white-space: nowrap;
+  text-decoration: none;
+  max-width: 100%;
+}
+
+.btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text-primary);
+  border-color: var(--border-default);
+}
+
+.btn-outline:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border-color: transparent;
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.btn-sm {
+  padding: 5px 11px;
+  font-size: 12px;
+}
+
+.btn-icon {
+  padding: 6px;
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Input */
+.input {
+  width: 100%;
+  max-width: 100%;
+  padding: 8px 12px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+}
+
+/* Preserve Tailwind icon-offset utilities on .input */
+.input.pl-8 { padding-left: 2rem; }
+.input.pl-9 { padding-left: 2.25rem; }
+.input.pr-9 { padding-right: 2.25rem; }
+
+.input::placeholder {
+  color: var(--text-muted);
+}
+
+.input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-glow);
+}
+
+/* Surface Card */
+.card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Subtle Hairline Section Label */
+.section-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+/* Keyboard Shortcut Pill */
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 5px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  line-height: 1.4;
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  color: var(--text-muted);
+  border: 1px solid var(--border-default);
+}
+
+/* Badge */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  letter-spacing: 0.01em;
+}
+
+/* Severity Utilities */
+.severity-critical {
+  background: var(--critical-dim);
+  color: var(--severity-critical);
+  border: 1px solid var(--critical-dim);
+}
+
+.severity-high {
+  background: var(--accent-warm-dim);
+  color: var(--severity-high);
+  border: 1px solid var(--accent-warm-border);
+}
+
+.severity-medium {
+  background: var(--warning-dim);
+  color: var(--severity-medium);
+  border: 1px solid rgba(209, 172, 106, 0.28);
+}
+
+.severity-low {
+  background: var(--success-dim);
+  color: var(--severity-low);
+  border: 1px solid rgba(121, 194, 155, 0.28);
+}
+
+/* Skeleton Loader */
+.skeleton {
+  background: var(--bg-elevated);
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.95; }
+}
+
+/* Command Palette (cmdk) */
+[cmdk-root] {
+  width: 100%;
+  max-width: 540px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+[cmdk-input] {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-family: inherit;
+}
+
+[cmdk-input]::placeholder {
+  color: var(--text-muted);
+}
+
+[cmdk-list] {
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 6px;
+}
+
+[cmdk-empty] {
+  padding: 24px 12px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+[cmdk-group-heading] {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 8px 10px 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+[cmdk-item] {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+[cmdk-item][data-selected="true"],
+[cmdk-item]:hover {
+  background: var(--bg-active);
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   INSPECTRA LOADING SYSTEM ANIMATIONS
+   Subtle geometric motion respecting prefers-reduced-motion.
+   ========================================================================== */
+
+.inspectra-reticle-spin {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: inspectra-spin 3.4s linear infinite;
+}
+
+.inspectra-core-pulse {
+  transform-origin: center;
+  transform-box: fill-box;
+  animation: inspectra-pulse 1.8s ease-in-out infinite;
+}
+
+.inspectra-progress-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 38%;
+  animation: inspectra-indeterminate 1.45s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.inspectra-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--accent);
+  animation: inspectra-dot-fade 1.2s ease-in-out infinite;
+}
+
+@keyframes inspectra-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes inspectra-pulse {
+  0%, 100% { transform: scale(0.9); opacity: 0.72; }
+  50% { transform: scale(1.18); opacity: 1; }
+}
+
+@keyframes inspectra-indeterminate {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(300%); }
+}
+
+@keyframes inspectra-dot-fade {
+  0%, 80%, 100% { opacity: 0.28; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-2px); }
+}
+
+/* Precision Aperture Blades & Scan Animation */
+.pa-blade {
+  transform-origin: center;
+  transform-box: view-box;
+  transition: transform 220ms ease;
+}
+
+.pa-tl { animation: pa-breathe-tl 2.2s ease-in-out infinite; }
+.pa-tr { animation: pa-breathe-tr 2.2s ease-in-out infinite; }
+.pa-bl { animation: pa-breathe-bl 2.2s ease-in-out infinite; }
+.pa-br { animation: pa-breathe-br 2.2s ease-in-out infinite; }
+
+.pa-scan {
+  opacity: 0.15;
+  animation: pa-scan-pass 2.2s ease-in-out infinite;
+}
+
+@keyframes pa-breathe-tl {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-1.1px, -1.1px); }
+}
+@keyframes pa-breathe-tr {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(1.1px, -1.1px); }
+}
+@keyframes pa-breathe-bl {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-1.1px, 1.1px); }
+}
+@keyframes pa-breathe-br {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(1.1px, 1.1px); }
+}
+@keyframes pa-scan-pass {
+  0%, 100% { opacity: 0.08; transform: translateY(-5px); }
+  50% { opacity: 0.65; transform: translateY(5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inspectra-reticle-spin,
+  .inspectra-core-pulse,
+  .inspectra-progress-bar,
+  .inspectra-dot,
+  .pa-blade,
+  .pa-scan,
+  .skeleton {
+    animation: none !important;
+  }
+  .inspectra-progress-bar {
+    width: 100%;
+    opacity: 0.55;
+  }
+}

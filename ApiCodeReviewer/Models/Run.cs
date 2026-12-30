@@ -9,10 +9,16 @@ namespace ApiCodeReviewer.Models
         [BsonRepresentation(BsonType.ObjectId)]
         public string Id { get; set; } = string.Empty;
 
+        [BsonRepresentation(BsonType.ObjectId)]
+        public string UserId { get; set; } = string.Empty;
+
+        [BsonRepresentation(BsonType.ObjectId)]
+        public string? ProjectId { get; set; }
+
         public string Code { get; set; } = string.Empty;
         public string Language { get; set; } = "javascript";
 
-        public AIResponse Analysis { get; set; } = new();
+        public AIResponse? Analysis { get; set; }
         
         public string Output { get; set; } = string.Empty;
         public string Error { get; set; } = string.Empty;
