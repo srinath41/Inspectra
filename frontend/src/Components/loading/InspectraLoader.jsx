@@ -1,14 +1,31 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { createPortal } from 'react-dom';
 
+// Lazy-load Three.js 3D scene so small bundles stay lightweight
+const LazyBinaryScene = lazy(() => import('./BinaryIntelligenceScene'));
+
+/** Compact static binary mark for fallback / small inline contexts (avoids multiple WebGL contexts) */
+function CompactBinaryMark({ px = 22 }) {
+  return (
+    <svg width={px} height={px} viewBox="0 0 32 32" fill="none" aria-hidden="true" className="shrink-0">
+      <g className="inspectra-reticle-spin">
+        <circle cx="16" cy="16" r="12" stroke="var(--border-strong)" strokeWidth="1.6" strokeDasharray="5.5 3.5" />
+        <ellipse cx="16" cy="16" rx="11.5" ry="4.8" transform="rotate(-32 16 16)" stroke="var(--accent)" strokeWidth="1.6" />
+        <circle cx="16" cy="16" r="4.8" stroke="var(--text-primary)" strokeWidth="1.9" />
+        <rect x="14.9" y="11.6" width="2.2" height="8.8" rx="0.7" fill="var(--accent)" />
+      </g>
+    </svg>
+  );
+}
+
 /**
- * InspectraLoader — Precision Aperture Loading Mark.
- * Uses the four chamfered blades of the official Inspectra symbol with
- * restrained expansion motion, a soft mint scan pass through the negative-space 'I',
- * and a pulsing core. Strictly honors prefers-reduced-motion.
+ * InspectraLoader — Unified Binary Intelligence Loader.
+ * Uses the real Three.js WebGL 3D Binary Kinetic Sculpture for md/lg contexts
+ * and a lightweight SVG mark for compact inline contexts (avoids spawning many WebGL contexts).
  */
 export function InspectraLoader({ size = 'md', label = '', sublabel = '' }) {
-  const px = size === 'sm' ? 22 : size === 'lg' ? 52 : 36;
+  const px = size === 'sm' ? 22 : size === 'lg' ? 156 : 84;
+  const use3D = size !== 'sm';
 
   return (
     <div
@@ -17,38 +34,13 @@ export function InspectraLoader({ size = 'md', label = '', sublabel = '' }) {
       aria-live="polite"
       aria-label={label || 'Loading'}
     >
-      <div className="inspectra-loader-mark" style={{ width: px, height: px }}>
-        <svg
-          width={px}
-          height={px}
-          viewBox="0 0 32 32"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-          aria-hidden="true"
-        >
-          <rect
-            x="0.75"
-            y="0.75"
-            width="30.5"
-            height="30.5"
-            rx="7"
-            fill="var(--bg-elevated)"
-            stroke="var(--border-default)"
-            strokeWidth="1.15"
-          />
-          <g transform="translate(3.2, 3.2) scale(0.8)">
-            {/* Animated Precision Aperture Blades */}
-            <path className="pa-blade pa-tl" d="M4 10L10 4H14V8.5H10.5L8.5 10.5V14.5H4V10Z" fill="var(--text-primary)" />
-            <path className="pa-blade pa-tr" d="M28 10L22 4H18V8.5H21.5L23.5 10.5V14.5H28V10Z" fill="var(--accent)" />
-            <path className="pa-blade pa-bl" d="M4 22L10 28H14V23.5H10.5L8.5 21.5V17.5H4V22Z" fill="var(--accent)" />
-            <path className="pa-blade pa-br" d="M28 22L22 28H18V23.5H21.5L23.5 21.5V17.5H28V22Z" fill="var(--text-primary)" />
-            {/* Soft horizontal scan pass through the negative-space 'I' */}
-            <rect className="pa-scan" x="4" y="15.1" width="24" height="1.8" rx="0.9" fill="var(--accent)" />
-            {/* Central precision core */}
-            <rect className="inspectra-core-pulse" x="14.2" y="14.2" width="3.6" height="3.6" rx="0.8" fill="var(--accent-strong)" />
-          </g>
-        </svg>
-      </div>
+      {use3D ? (
+        <Suspense fallback={<CompactBinaryMark px={Math.min(px, 54)} />}>
+          <LazyBinaryScene px={px} />
+        </Suspense>
+      ) : (
+        <CompactBinaryMark px={px} />
+      )}
       {(label || sublabel) && (
         <div className="text-center">
           {label && (
@@ -94,12 +86,12 @@ export function LoadingOverlay({ label = 'Initializing Inspectra', sublabel = 'P
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          gap: '16px',
+          gap: '14px',
           maxWidth: '100%',
         }}
       >
         <InspectraLoader size="lg" label={label} sublabel={sublabel} />
-        <div style={{ width: '176px', maxWidth: '100%' }}>
+        <div style={{ width: '188px', maxWidth: '100%' }}>
           <ProgressIndicator />
         </div>
       </div>
@@ -108,6 +100,8 @@ export function LoadingOverlay({ label = 'Initializing Inspectra', sublabel = 'P
 
   return typeof document !== 'undefined' ? createPortal(overlay, document.body) : overlay;
 }
+
+export const AppBootstrapLoader = LoadingOverlay;
 
 /** Full-viewport centered route loader portaled to document.body */
 export function PageLoader({ label = 'Loading view...' }) {
@@ -147,6 +141,8 @@ export function PageLoader({ label = 'Loading view...' }) {
   return typeof document !== 'undefined' ? createPortal(overlay, document.body) : overlay;
 }
 
+export const RouteLoader = PageLoader;
+
 /** Compact inline loader for toolbars, panels, and metadata rows */
 export function InlineLoader({ label = 'Loading...' }) {
   return (
@@ -157,25 +153,11 @@ export function InlineLoader({ label = 'Loading...' }) {
   );
 }
 
-/** Compact button-safe indicator that preserves button dimensions */
+export const PanelLoader = InlineLoader;
+
+/** Compact button-safe binary loader preserving button dimensions */
 export function ButtonLoader({ size = 14 }) {
-  return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      className="shrink-0"
-      aria-hidden="true"
-    >
-      <g className="inspectra-reticle-spin">
-        <path d="M5 9L9 5H11V8H9.2L8 9.2V11H5V9Z" fill="currentColor" fillOpacity="0.9" />
-        <path d="M19 9L15 5H13V8H14.8L16 9.2V11H19V9Z" fill="currentColor" fillOpacity="0.45" />
-        <path d="M5 15L9 19H11V16H9.2L8 14.8V13H5V15Z" fill="currentColor" fillOpacity="0.45" />
-        <path d="M19 15L15 19H13V16H14.8L16 14.8V13H19V15Z" fill="currentColor" fillOpacity="0.9" />
-      </g>
-    </svg>
-  );
+  return <CompactBinaryMark px={size} />;
 }
 
 /** Surface skeleton block */
@@ -219,6 +201,8 @@ export function AnalysisLoader({ label = 'Analyzing code...', sublabel = 'Evalua
   );
 }
 
+export const AIProcessingLoader = AnalysisLoader;
+
 /** Unified AI thinking indicator for analysis, debug, autofix, and chat */
 export function AIThinkingIndicator({ label = 'Inspectra is analyzing...' }) {
   return (
@@ -254,7 +238,6 @@ export function ExecutionLoader({ status = 'running', label = 'Running in contai
   );
 }
 
-/** Minimalist Precision Aperture typing indicator for AI Chat */
 export const ChatTypingIndicator = AIThinkingIndicator;
 
 export default InspectraLoader;

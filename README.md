@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="frontend/src/assets/brand/inspectra-icon.svg" alt="Inspectra — Precision Aperture Logo" width="72" height="72" />
+  <img src="frontend/src/assets/brand/inspectra-icon.svg" alt="Inspectra — Binary Intelligence Logo" width="72" height="72" />
   <h1>INSPECTRA</h1>
   <p><strong>AI-Assisted Code Review, Root-Cause Debugging &amp; Isolated Execution Platform</strong></p>
   <p>
@@ -85,7 +85,7 @@ Inspectra addresses these directly with **isolated Docker execution**, **explici
 | **Run & Analysis History** | Persistent chronological log of executions, outputs, stack traces, and saved scores, strictly isolated per authenticated user. |
 | **Theme Presets & Modes** | Default **Arctic — Slate & Mint** palette plus curated presets (`Midnight Graphite`, `Forest & Ivory`, `Obsidian & Sand`, `High Contrast`) and `Dark` / `Light` / `System` mode switching persisted locally and per user. |
 | **Keyboard Shortcuts** | Centralized shortcut registry (`Ctrl+K` palette, `Ctrl+/` help modal, `Alt+T` theme toggle, `Alt+1..4` navigation, `Ctrl+Enter` run, `Ctrl+Shift+A` analyze) that never intercepts typing inside inputs or Monaco. |
-| **Precision Aperture Loading System** | Unified, theme-aware geometric loader suite (`InspectraLoader`, `LoadingOverlay`, `PageLoader`, `InlineLoader`, `ButtonLoader`, `Skeleton`, `AIThinkingIndicator`, `ExecutionLoader`) with `prefers-reduced-motion` support and zero generic spinners. |
+| **3D Binary Intelligence Loading System** | Lazy-loaded **Three.js WebGL** 3D **Binary Kinetic Sculpture** (`BinaryIntelligenceScene.jsx`) with beveled extruded `0`-tori, articulating `1`-monoliths, metallic graphite & Arctic Mint PBR materials, 3-point studio lighting, `prefers-reduced-motion`, and graceful SVG fallback (`InspectraLoader`, `LoadingOverlay`, `PageLoader`, `InlineLoader`, `ButtonLoader`, `Skeleton`, `AIThinkingIndicator`, `ExecutionLoader`). |
 
 ---
 
@@ -101,16 +101,20 @@ Inspectra addresses these directly with **isolated Docker execution**, **explici
 |---|---|
 | ![Inspectra Projects](docs/assets/screenshots/projects.png) | ![Inspectra Settings & Themes](docs/assets/screenshots/settings-themes.png) |
 
-| Execution & Review History |
+| Execution & Review History | Three.js WebGL 3D Loading Screen |
+|---|---|
+| ![Inspectra History](docs/assets/screenshots/history.png) | ![Inspectra 3D WebGL Loader](docs/assets/screenshots/binary-intelligence-loader-dark.png) |
+
+| IDE Workspace & Code Editor |
 |---|
-| ![Inspectra History](docs/assets/screenshots/history.png) |
+| ![Inspectra Workspace Editor](docs/assets/screenshots/workspace.png) |
 
 ---
 
 ## Brand Identity & Design System
 
-### Precision Aperture Logo
-Inspectra uses an original **Precision Aperture** geometric mark composed of **four chamfered blades** framing a **central negative-space letter `I`** with an Arctic Mint precision core—recognizable from `16×16px` browser favicons through full hero scale.
+### Binary Intelligence Symbol & Three.js WebGL 3D Sculpture
+Inspectra uses an original **Binary Intelligence** symbol built from interlocking **`0`-rings** and **`1`-monoliths** with **zero text inside the symbol**. For blocking startup and route transitions, a lazy-loaded **Three.js WebGL** scene (`BinaryIntelligenceScene.jsx`) renders a real physically lit 3D **Binary Kinetic Sculpture** featuring beveled extruded `0`-torus arcs, four radially articulating `1`-monolith pillars, a faceted central core, PBR metallic graphite/Arctic Mint materials, three-point studio lighting, and a traveling mint point light—with graceful SVG fallback when WebGL is unavailable and full `prefers-reduced-motion` support.
 
 | Asset | Location |
 |---|---|
@@ -216,11 +220,11 @@ Inspectra/
 ├── frontend/                      # React 19 SPA
 │   ├── public/                    # favicon.svg, favicon.ico, logo192/512, manifest.json
 │   └── src/
-│       ├── assets/brand/          # Precision Aperture SVG family
+│       ├── assets/brand/          # Binary Intelligence SVG family
 │       ├── components/brand/      # InspectraLogo.jsx
 │       ├── components/editor/     # WorkspaceEditor, Toolbar, Sidebar, Terminal, AiPanel
 │       ├── components/layout/     # CommandPalette, ShortcutsModal
-│       ├── components/loading/    # Precision Aperture global loading system
+│       ├── components/loading/    # 4D Binary Tesseract global loading system
 │       ├── layouts/               # AppLayout, AuthLayout
 │       ├── pages/                 # Login, Signup, Dashboard, Projects, Project, Workspace, History, Settings
 │       ├── services/              # Axios client (401 refresh + 429 toast) & API wrappers
@@ -416,7 +420,7 @@ cd frontend && npm run build
 - **`.NET xUnit`:** `8/8` passed (`0` failed, `2s`)
 - **`AI-Service` unit tests:** `7/7` passed (`0.201s`)
 - **Frontend unit & regression tests:** `4/4` passed (`2/2` suites)
-- **Frontend production build:** `Compiled successfully.` (`160.1 kB` gzipped, `0` warnings)
+- **Frontend production build:** `Compiled successfully.` (`main.js` `159.94 kB` gzipped + lazy Three.js chunk `147.49 kB` gzipped, `0` warnings)
 - **Live Java 17 Docker execution:** `JAVA_API_OK_17` (`exitCode: 0`, `6669ms`)
 - **Global layout & loader centering:** `48/48` route × viewport checks (`0` overflows), `MAX_CENTER_DELTA_PX: 0` across all 8 viewports
 - **Source secret scan:** `0` real secrets detected
@@ -438,7 +442,7 @@ cd frontend && npm run build
 |---|---|
 | **Atlas `mongodb+srv://` DNS error on Windows** | Switch Windows IPv4 DNS to `8.8.8.8` / `1.1.1.1`, or use the non-SRV Atlas standard seedlist URI. |
 | **Docker runtime pull error** | Ensure Docker Desktop is running; Java uses `eclipse-temurin:17-jdk-alpine` (deprecated `openjdk:17-slim` has been replaced). |
-| **Old React favicon cached in browser** | Perform a hard refresh (`Ctrl+Shift+R`)—icons are cache-busted with `?v=5`. |
+| **Old React favicon cached in browser** | Perform a hard refresh (`Ctrl+Shift+R`)—icons are cache-busted with `?v=6`. |
 | **HTTP `429` Too Many Requests** | Wait up to 60 seconds for the fixed-window rate limiter to reset. |
 | **AI response shows `fallback` badge** | Verify `NVIDIA_API_KEY` and `NVIDIA_MODEL` in `AI-Service/.env` and check `http://127.0.0.1:8000/health`. |
 
@@ -458,7 +462,7 @@ cd frontend && npm run build
 
 ## Documentation Index
 
-- [BRAND_GUIDELINES.md](BRAND_GUIDELINES.md) — Precision Aperture logo rules, SVG inventory, palette
+- [BRAND_GUIDELINES.md](BRAND_GUIDELINES.md) — Binary Intelligence logo rules, SVG inventory, palette
 - [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) — Arctic design tokens, typography, components
 - [LOADING_SYSTEM.md](LOADING_SYSTEM.md) — Viewport-centered portal loader architecture
 - [KEYBOARD_SHORTCUTS.md](KEYBOARD_SHORTCUTS.md) — Full shortcut registry

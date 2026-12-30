@@ -6,6 +6,11 @@ import { executionService } from './services/executionService';
 import { aiService } from './services/aiService';
 import { useAuthStore } from './store/authStore';
 
+// Mock WebGL Three.js scene in jsdom unit tests (tested directly in Playwright Chromium)
+jest.mock('./components/loading/BinaryIntelligenceScene', () => () => (
+  <div data-testid="binary-3d-scene-mock" />
+));
+
 jest.mock('./services/authService', () => ({
   authService: {
     refresh: jest.fn(),

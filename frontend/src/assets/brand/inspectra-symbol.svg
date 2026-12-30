@@ -1,9 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" role="img" aria-label="Inspectra symbol">
-  <!-- Precision Aperture: 4 chamfered blades framing a central negative-space 'I' -->
-  <path d="M4 10L10 4H14V8.5H10.5L8.5 10.5V14.5H4V10Z" fill="#E8F0ED" />
-  <path d="M28 10L22 4H18V8.5H21.5L23.5 10.5V14.5H28V10Z" fill="#8CC9B5" />
-  <path d="M4 22L10 28H14V23.5H10.5L8.5 21.5V17.5H4V22Z" fill="#8CC9B5" />
-  <path d="M28 22L22 28H18V23.5H21.5L23.5 21.5V17.5H28V22Z" fill="#E8F0ED" />
-  <!-- Central precision reticle core -->
-  <rect x="14.2" y="14.2" width="3.6" height="3.6" rx="0.8" fill="#65AC98" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none" role="img" aria-label="Inspectra">
+  <!-- Binary Intelligence: interlocking geometric 0-rings & 1-monoliths (zero text) -->
+  <!-- Outer calibrated ring -->
+  <circle cx="16" cy="16" r="12.5" stroke="#34454C" stroke-width="1.35" stroke-dasharray="4.5 2.4" />
+  <!-- Inclined orbital track A (Arctic Mint) -->
+  <ellipse cx="16" cy="16" rx="12.2" ry="5.1" transform="rotate(-32 16 16)" stroke="#8CC9B5" stroke-width="1.4" />
+  <!-- Inclined orbital track B (Secondary Mint) -->
+  <ellipse cx="16" cy="16" rx="12.2" ry="5.1" transform="rotate(32 16 16)" stroke="#65AC98" stroke-width="1.25" stroke-opacity="0.82" />
+  <!-- Cardinal geometric 1-monolith bars -->
+  <rect x="15.1" y="1.8" width="1.8" height="4" rx="0.6" fill="#E8F0ED" />
+  <rect x="15.1" y="26.2" width="1.8" height="4" rx="0.6" fill="#E8F0ED" />
+  <!-- Lateral geometric 0-node rings -->
+  <circle cx="4.2" cy="16" r="2" fill="#11191D" stroke="#8CC9B5" stroke-width="1.3" />
+  <circle cx="27.8" cy="16" r="2" fill="#11191D" stroke="#8CC9B5" stroke-width="1.3" />
+  <!-- Central computational binary core: hollow '0' intersected by vertical '1' monolith -->
+  <circle cx="16" cy="16" r="5" fill="#11191D" stroke="#E8F0ED" stroke-width="1.9" />
+  <rect x="14.95" y="11.8" width="2.1" height="8.4" rx="0.7" fill="#8CC9B5" />
 </svg>

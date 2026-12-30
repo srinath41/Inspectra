@@ -3,11 +3,12 @@
 **Component Module:** `frontend/src/components/loading/InspectraLoader.jsx`  
 **Animations & Tokens:** `frontend/src/index.css` (Arctic — Slate & Mint)
 
-## 1. Design Philosophy (Precision Aperture)
-- Built on Inspectra's official **Precision Aperture** 4-blade geometric mark (negative-space **`I`** + Arctic Mint precision core).
-- Controlled blade-breathing motion + soft horizontal mint scan pass through the negative-space `I` + indeterminate linear rail.
-- **Zero** `Loader2` / generic `animate-spin` spinners remain anywhere in `frontend/src/` (verified count: `0`).
-- **No fake percentages**, no emojis, no neon glow. Strictly honors `@media (prefers-reduced-motion: reduce)`.
+## 1. Design Philosophy (Three.js WebGL 3D Binary Kinetic Sculpture)
+- Full-screen (`LoadingOverlay`) and route (`PageLoader`) loaders render a **genuine Three.js WebGL 3D scene** (`frontend/src/components/loading/BinaryIntelligenceScene.jsx`), lazy-loaded via `React.lazy` into its own `147.49 kB` gzipped chunk so `main.js` stays lean (`159.94 kB` gzipped).
+- **Geometry (zero text):** Split beveled metallic graphite `0`-torus arcs, interlocking Arctic Mint/ivory `0`-rings, four radially articulating beveled `1`-monolith pillars (`ExtrudeGeometry`), and a central faceted core.
+- **Lighting & Materials:** Three-point studio lighting (key + rim + traveling Arctic Mint `PointLight`) with `MeshStandardMaterial` PBR shaders (`ACESFilmicToneMapping`).
+- **Safety:** DPR capped at `2`, pauses when `document.hidden`, disposes all GPU geometries/materials/renderer on unmount, handles `webglcontextlost`, falls back gracefully to a static SVG mark, and respects `@media (prefers-reduced-motion: reduce)`.
+- **Compact contexts (`sm`):** Use lightweight SVG `CompactBinaryMark` to avoid spawning multiple simultaneous WebGL contexts.
 
 ## 2. Exact Viewport-Centered Overlay Architecture
 Why earlier overlays could sit too high:

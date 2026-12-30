@@ -1,16 +1,18 @@
 import React from 'react';
 
 /**
- * InspectraLogo — Precision Aperture Brand Mark.
- * Four chamfered geometric blades frame a central negative-space 'I'
- * with an Arctic Mint precision core. Sharp and distinctive down to 16×16 px.
+ * InspectraLogo — Binary Intelligence Symbol.
+ * Interlocking geometric 0-rings and 1-monoliths forming a precision
+ * astrolabe around a binary core. Zero text inside the symbol.
  */
 export default function InspectraLogo({ size = 28, showWordmark = false, monochrome = false }) {
   const frameFill = monochrome ? 'none' : 'var(--bg-elevated)';
   const frameStroke = monochrome ? 'currentColor' : 'var(--border-default)';
-  const bladePrimary = monochrome ? 'currentColor' : 'var(--text-primary)';
-  const bladeAccent = monochrome ? 'currentColor' : 'var(--accent)';
-  const coreColor = monochrome ? 'currentColor' : 'var(--accent-strong)';
+  const trackOuter = monochrome ? 'currentColor' : 'var(--border-strong)';
+  const orbitA = monochrome ? 'currentColor' : 'var(--accent)';
+  const orbitB = monochrome ? 'currentColor' : 'var(--accent-strong)';
+  const primary = monochrome ? 'currentColor' : 'var(--text-primary)';
+  const nodeFill = monochrome ? 'none' : 'var(--bg-primary)';
 
   return (
     <span className="inline-flex items-center gap-2.5 select-none">
@@ -32,14 +34,21 @@ export default function InspectraLogo({ size = 28, showWordmark = false, monochr
           rx="7"
           fill={frameFill}
           stroke={frameStroke}
-          strokeWidth="1.15"
+          strokeWidth="1.05"
         />
-        <g transform="translate(3.2, 3.2) scale(0.8)">
-          <path d="M4 10L10 4H14V8.5H10.5L8.5 10.5V14.5H4V10Z" fill={bladePrimary} />
-          <path d="M28 10L22 4H18V8.5H21.5L23.5 10.5V14.5H28V10Z" fill={bladeAccent} fillOpacity={monochrome ? 0.72 : 1} />
-          <path d="M4 22L10 28H14V23.5H10.5L8.5 21.5V17.5H4V22Z" fill={bladeAccent} fillOpacity={monochrome ? 0.72 : 1} />
-          <path d="M28 22L22 28H18V23.5H21.5L23.5 21.5V17.5H28V22Z" fill={bladePrimary} />
-          <rect x="14.2" y="14.2" width="3.6" height="3.6" rx="0.8" fill={coreColor} />
+        <g transform="translate(2.4, 2.4) scale(0.85)">
+          <circle cx="16" cy="16" r="12.5" stroke={trackOuter} strokeOpacity={monochrome ? 0.45 : 1} strokeWidth="1.35" strokeDasharray="4.5 2.4" />
+          <ellipse cx="16" cy="16" rx="12.2" ry="5.1" transform="rotate(-32 16 16)" stroke={orbitA} strokeWidth="1.45" />
+          <ellipse cx="16" cy="16" rx="12.2" ry="5.1" transform="rotate(32 16 16)" stroke={orbitB} strokeWidth="1.25" strokeOpacity={monochrome ? 0.7 : 0.85} />
+          {/* Cardinal 1-monolith bars */}
+          <rect x="15.05" y="1.6" width="1.9" height="4.2" rx="0.6" fill={primary} />
+          <rect x="15.05" y="26.2" width="1.9" height="4.2" rx="0.6" fill={primary} />
+          {/* Lateral 0-ring nodes */}
+          <circle cx="4.2" cy="16" r="2.1" fill={nodeFill} stroke={orbitA} strokeWidth="1.35" />
+          <circle cx="27.8" cy="16" r="2.1" fill={nodeFill} stroke={orbitA} strokeWidth="1.35" />
+          {/* Central binary core: hollow '0' intersected by vertical '1' */}
+          <circle cx="16" cy="16" r="5" fill={nodeFill} stroke={primary} strokeWidth="1.95" />
+          <rect x="14.9" y="11.7" width="2.2" height="8.6" rx="0.7" fill={orbitA} />
         </g>
       </svg>
       {showWordmark && (
